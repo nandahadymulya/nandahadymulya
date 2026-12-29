@@ -11,16 +11,9 @@ Software engineer from Indonesia. I build and ship apps end to end: UI, APIs, in
 
 ![Contributions in the last 31 days](https://github-readme-activity-graph.vercel.app/graph?username=nandahadymulya&bg_color=00000000&color=2f81f7&line=2f81f7&point=2f81f7&area=true&area_color=2f81f7&hide_border=true&custom_title=Contributions%20in%20the%20last%2031%20days)
 
-```mermaid
-%%{init: {"themeVariables": {"pie1": "#2f81f7", "pie2": "#79c0ff", "pie3": "#b6dcff", "pie4": "#8b949e", "pieOpacity": "1", "pieStrokeWidth": "0px", "pieOuterStrokeWidth": "0px", "pieSectionTextColor": "#0d1117"}}}%%
-pie showData title Top languages in my private repos (%)
-    "Rust" : 54
-    "Go" : 21
-    "TypeScript" : 16
-    "Python, HCL, Shell, C++, JS" : 9
-```
+<img src="https://quickchart.io/chart?w=420&amp;h=180&amp;f=svg&amp;bkg=transparent&amp;c=%7B%22type%22:%22pie%22,%22data%22:%7B%22labels%22:%5B%22Rust%2054%25%22,%22Go%2021%25%22,%22TypeScript%2016%25%22,%22Python,%20HCL,%20Shell,%20C%2B%2B,%20JS%209%25%22%5D,%22datasets%22:%5B%7B%22data%22:%5B54,21,16,9%5D,%22backgroundColor%22:%5B%22%232f81f7%22,%22%2379c0ff%22,%22%23b6dcff%22,%22%238b949e%22%5D,%22borderWidth%22:0%7D%5D%7D,%22options%22:%7B%22title%22:%7B%22display%22:true,%22text%22:%22Top%20languages%22,%22fontColor%22:%22%232f81f7%22,%22fontSize%22:14%7D,%22legend%22:%7B%22position%22:%22right%22,%22labels%22:%7B%22fontColor%22:%22%236e7781%22,%22fontSize%22:12,%22boxWidth%22:12%7D%7D,%22plugins%22:%7B%22datalabels%22:%7B%22display%22:false%7D%7D%7D%7D" width="420" alt="Top languages: Rust 54%, Go 21%, TypeScript 16%, Python, HCL, Shell, C++ and JavaScript 9%">
 
-Most of my work lives in private repositories. The contribution counts include it, and the language chart is a snapshot by code size from December 2026.
+Languages by code size, December 2026.
 
 ## Languages and tools
 
