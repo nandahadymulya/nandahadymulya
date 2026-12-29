@@ -12,7 +12,7 @@ Software engineer from Indonesia. I build and ship apps end to end: UI, APIs, in
 ![Contributions in the last 31 days](https://github-readme-activity-graph.vercel.app/graph?username=nandahadymulya&bg_color=00000000&color=2f81f7&line=2f81f7&point=2f81f7&area=true&area_color=2f81f7&hide_border=true&custom_title=Contributions%20in%20the%20last%2031%20days)
 
 ```mermaid
-%%{init: {"themeVariables": {"pie1": "#dea584", "pie2": "#00add8", "pie3": "#6ea8fe", "pie4": "#8b949e", "pieSectionTextColor": "#0d1117"}}}%%
+%%{init: {"themeVariables": {"pie1": "#2f81f7", "pie2": "#79c0ff", "pie3": "#b6dcff", "pie4": "#8b949e", "pieOpacity": "1", "pieStrokeWidth": "0px", "pieOuterStrokeWidth": "0px", "pieSectionTextColor": "#0d1117"}}}%%
 pie showData title Top languages in my private repos (%)
     "Rust" : 54
     "Go" : 21
