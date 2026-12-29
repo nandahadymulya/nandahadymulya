@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 API = "https://api.github.com"
 USER = "nandahadymulya"
 README = "README.md"
+TOKENS_NEEDED = 3  # one per account that owns counted repositories
 SKIP_IDS = {1475072058}  # holds the same code as another repository
 HIDE = {
     "HTML", "CSS", "SCSS", "Less", "MDX", "Markdown", "Dockerfile", "Makefile",
@@ -57,7 +58,10 @@ def is_main_author(repo, token):
 def collect(tokens):
     found = {}
     for token in tokens:
-        for repo in list_repos(token):
+        repos = list(list_repos(token))
+        if not repos:  # for example a token that still waits for approval
+            raise LookupError
+        for repo in repos:
             if repo["private"] and repo["id"] not in SKIP_IDS:
                 found[repo["id"]] = (repo, token)
     with ThreadPoolExecutor(8) as pool:
@@ -76,7 +80,7 @@ def collect(tokens):
             for name, size in dict(languages).items():
                 if name not in HIDE:
                     totals[name] = totals.get(name, 0) + size
-    return totals, len(unique)
+    return totals
 
 
 def shares(totals):
@@ -101,7 +105,7 @@ def card_url(rows, label):
     def pos(x, y):
         return 'pos="%.3f,%.3f!"' % (x * scale / 72, (height - y) * scale / 72)
 
-    slices = ":".join(f"{color};{p / 100:g}" for (_, p), color in zip(rows, COLORS) if p)
+    slices = ":".join(f"{color};" + f"{p / 100:g}".lstrip("0") for (_, p), color in zip(rows, COLORS) if p)
     graph = [
         "layout=neato;pad=0;margin=0;bgcolor=transparent;"
         'node[shape=plain,fontname="Segoe UI,Ubuntu,Helvetica,sans-serif",penwidth=0,margin=0,label=""]',
@@ -135,10 +139,16 @@ def main():
     if not tokens:
         print("::notice::LANG_TOKENS is not set yet, so the card stays as it is.")
         return 0
+    if len(set(tokens)) != TOKENS_NEEDED:
+        print(f"::error::LANG_TOKENS holds {len(set(tokens))} tokens, {TOKENS_NEEDED} are needed.")
+        return 1
     try:
-        totals, count = collect(tokens)
+        totals = collect(tokens)
     except urllib.error.HTTPError as error:
         print(f"::error::GitHub answered {error.code}. A token may have expired.")
+        return 1
+    except LookupError:
+        print("::error::One token reaches no repository. It may still wait for approval.")
         return 1
     except Exception as error:  # no traceback: it could name a repository
         print(f"::error::Could not count languages ({type(error).__name__}).")
@@ -156,7 +166,7 @@ def main():
         return 1
     with open(README, "w", encoding="utf-8") as file:
         file.write(text)
-    print(f"Counted {count} repositories: " + ", ".join(f"{name} {p}%" for name, p in rows))
+    print("Counted: " + ", ".join(f"{name} {p}%" for name, p in rows))
     return 0
 
 
